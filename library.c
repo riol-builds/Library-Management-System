@@ -72,6 +72,29 @@ void remove_member(){
         printf("Member Removed Successfully");
     }
 }
+void search_member(){
+    member a;
+    int search_id;
+    printf("Member ID: ");
+    scanf("%d",&search_id);
+
+    FILE*fp=fopen("members.txt","r");
+    if(fp==NULL){
+        printf("Error: Could not open members.txt!");
+        return;
+    }
+    int found=0;
+    while(fscanf(fp,"%d|%[^|]|%[^|]|%[^\n]",&a.member_id,a.member_name,a.member_email,a.join_date)==4){
+        if(search_id==a.member_id){
+            found=1;
+            printf("Member ID: %d\nMember Name: %s\nMember Email: %s\nJoin Date: %s\n",a.member_id,a.member_name,a.member_email,a.join_date);
+            break;
+        }
+    }
+    if(!found)
+        printf("Member not found!");
+    fclose(fp);
+}
 
 int main(){
     add_member();
