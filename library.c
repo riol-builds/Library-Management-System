@@ -7,6 +7,7 @@ typedef struct member{
     char join_date[15];
 } member;
 
+//MEMBER FUNCTIONS:
 void add_member(){
     member a;
     printf("Member ID: ");
@@ -72,6 +73,7 @@ void remove_member(){
         printf("Member Removed Successfully");
     }
 }
+
 void search_member(){
     member a;
     int search_id;
@@ -96,6 +98,23 @@ void search_member(){
     fclose(fp);
 }
 
+void view_members(){
+    member a;
+    FILE*fp=fopen("members.txt","r");
+    if(fp==NULL){
+        printf("Error: Could not open members.txt");
+        return;
+    }
+    int count=0;
+    while(fscanf(fp,"%d|%[^|]|%[^|]|%[^\n]",&a.member_id,a.member_name,a.member_email,a.join_date)==4){
+        printf("Member ID: %d\nMember Name: %s\nMember Email: %s\nJoin Date: %s\n\n",a.member_id,a.member_name,a.member_email,a.join_date);
+        count++;
+    }
+    printf("Total Member Count:%d",count);
+    fclose(fp);
+}
+
+//MAIN PROGRAM:
 int main(){
     add_member();
 return 0;
