@@ -7,14 +7,24 @@ typedef struct member{
     char join_date[15];
 } member;
 
+typedef struct book{
+    int book_id;
+    char book_title[40];
+    char book_author[40];
+    char published_date[15];
+    char isbn[20];
+    int pages;
+    int is_available;
+} book;
+
 //MEMBER FUNCTIONS:
 void add_member(){
     member a;
+    printf("Enter Member Details:\n");
     printf("Member ID: ");
     scanf("%d",&a.member_id);
 
     char str [40];
-    printf("Enter Member Details:\n");
     printf("Member Name: ");
     scanf(" %[^\n]",str);
     strcpy(a.member_name,str);
@@ -29,12 +39,12 @@ void add_member(){
 
     FILE*fp=fopen("members.txt","a");
     if(fp==NULL){
-        printf("Error: Could not open members.txt!");
+        printf("Error: Could not open members.txt!\n");
         return;
     }
     fprintf(fp,"%d|%s|%s|%s\n",a.member_id,a.member_name,a.member_email,a.join_date);
     fclose(fp);
-    printf("Member Registered Successfully!");
+    printf("Member Registered Successfully!\n");
 }
 
 void remove_member(){
@@ -46,7 +56,7 @@ void remove_member(){
     FILE*fp=fopen("members.txt","r");
     FILE*temp=fopen("temp.txt","w");
     if(fp==NULL || temp==NULL){
-        printf("Error: Could not open members.txt!");
+        printf("Error: Could not open members.txt!\n");
         return;
     }
     int found=0;
@@ -59,7 +69,7 @@ void remove_member(){
         fprintf(temp,"%d|%s|%s|%s\n",a.member_id,a.member_name,a.member_email,a.join_date);
     }
     if(!found){
-        printf("Member not found!");
+        printf("Member not found!\n");
         fclose(temp);
         remove("temp.txt");
         fclose(fp);
@@ -70,7 +80,7 @@ void remove_member(){
         remove("members.txt");
         fclose(temp);
         rename("temp.txt","members.txt");
-        printf("Member Removed Successfully");
+        printf("Member Removed Successfully!\n");
     }
 }
 
@@ -82,7 +92,7 @@ void search_member(){
 
     FILE*fp=fopen("members.txt","r");
     if(fp==NULL){
-        printf("Error: Could not open members.txt!");
+        printf("Error: Could not open members.txt!\n");
         return;
     }
     int found=0;
@@ -94,7 +104,7 @@ void search_member(){
         }
     }
     if(!found)
-        printf("Member not found!");
+        printf("Member not found!\n");
     fclose(fp);
 }
 
@@ -102,7 +112,7 @@ void view_members(){
     member a;
     FILE*fp=fopen("members.txt","r");
     if(fp==NULL){
-        printf("Error: Could not open members.txt");
+        printf("Error: Could not open members.txt!\n");
         return;
     }
     int count=0;
@@ -113,7 +123,44 @@ void view_members(){
     printf("Total Member Count:%d",count);
     fclose(fp);
 }
+//BOOK FUNCTIONS:
+void add_book(){
+    book b;
+    printf("Enter Book Details:\n");
+    printf("Book ID: ");
+    scanf("%d",&b.book_id);
 
+    char str[40];
+    printf("Book Title: ");
+    scanf(" %[^\n]",str);
+    strcpy(b.book_title,str);
+
+    printf("Book Author: ");
+    scanf(" %[^\n]",str);
+    strcpy(b.book_author,str);
+
+    printf("Published Date: ");
+    scanf(" %[^\n]",str);
+    strcpy(b.published_date,str);
+
+    printf("ISBN: ");
+    scanf(" %[^\n]",str);
+    strcpy(b.isbn,str);
+
+    printf("No. of Pages: ");
+    scanf("%d",&b.pages);
+
+    b.is_available=1;
+
+    FILE*fp=fopen("books.txt","a");
+    if(fp==NULL){
+        printf("Error: Could not open books.txt!\n");
+        return;
+    }
+    fprintf(fp,"%d|%s|%s|%s|%s|%d|%d\n",b.book_id,b.book_title,b.book_author,b.published_date,b.isbn,b.pages,b.is_available);
+    fclose(fp);
+    printf("Book Added Successfully!\n");
+}
 //MAIN PROGRAM:
 int main(){
     add_member();
