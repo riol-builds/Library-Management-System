@@ -163,6 +163,19 @@ void add_book(){
 }
 //MAIN PROGRAM:
 int main(){
-    add_member();
+    //OUTPUT FORMAT & INPUT INTERFACE
+    int n;
+    printf("************LIBRARY MANAGEMENT SYSTEM************\n");
+    printf("Choices:\n");
+    printf("BOOK MANAGEMENT:\n");
+    printf("1. Add Book\n2. Search Book\n3. View Books\n");
+    printf("BOOK LOG MANAGEMENT:\n");
+    printf("4. Borrow Book\n5. Return Book\n");
+    printf("MEMBER MANAGEMENT:\n");
+    printf("6. Add Member\n7. Remove Member\n8. Search Member\n9. View Members\n");
+    printf("\n10. Exit\n");
+    printf("\nEnter Choice Number: ");
+    scanf("%d",&n);
+    
 return 0;
 }
