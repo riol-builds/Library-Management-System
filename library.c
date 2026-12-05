@@ -120,7 +120,7 @@ void view_members(){
         printf("Member ID: %d\nMember Name: %s\nMember Email: %s\nJoin Date: %s\n\n",a.member_id,a.member_name,a.member_email,a.join_date);
         count++;
     }
-    printf("Total Member Count:%d",count);
+    printf("Total Member Count:%d\n",count);
     fclose(fp);
 }
 //BOOK FUNCTIONS:
@@ -161,6 +161,48 @@ void add_book(){
     fclose(fp);
     printf("Book Added Successfully!\n");
 }
+
+void view_books(){
+    book b;
+    FILE*fp=fopen("books.txt","r");
+    if(fp==NULL){
+        printf("Error: Could not open books.txt!\n");
+        return;
+    }
+    int count=0;
+    while(fscanf(fp,"%d|%[^|]|%[^|]|%[^|]|%[^|]|%d|%d",&b.book_id,b.book_title,b.book_author,b.published_date,b.isbn,&b.pages,&b.is_available)==7){
+        printf("Book ID: %d\nBook Title: %s\nBook Author: %s\nPublished Date: %s\nISBN: %s\nNo. of Pages: %d\n",b.book_id,b.book_title,b.book_author,b.published_date,b.isbn,b.pages);
+        printf("Status: %s\n\n", b.is_available ? "Available" : "Borrowed");
+        count++;
+    }
+    printf("Total Book Count:%d\n",count);
+    fclose(fp);
+}
+
+void view_books(){
+    book b;
+    int search_id;
+    printf("Book ID: ");
+    scanf("%d",&search_id);
+
+    FILE*fp=fopen("books.txt","r");
+    if(fp==NULL){
+        printf("Error: Could not open books.txt!\n");
+        return;
+    }
+    int found=0;
+    while(fscanf(fp,"%d|%[^|]|%[^|]|%[^|]|%[^|]|%d|%d",&b.book_id,b.book_title,b.book_author,b.published_date,b.isbn,&b.pages,&b.is_available)==7){
+        if(search_id==b.book_id){
+            found=1;
+            printf("Book ID: %d\nBook Title: %s\nBook Author: %s\nPublished Date: %s\nISBN: %s\nNo. of Pages: %d\n",b.book_id,b.book_title,b.book_author,b.published_date,b.isbn,b.pages);
+            printf("Status: %s\n", b.is_available ? "Available" : "Borrowed");
+        }
+    }
+    if(!found)
+        printf("Book not found!\n");
+    fclose(fp);
+}
+
 //MAIN PROGRAM:
 int main(){
     //OUTPUT FORMAT & INPUT INTERFACE
