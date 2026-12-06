@@ -26,6 +26,7 @@ typedef struct booklogs{
 
 //MEMBER FUNCTIONS:
 void add_member(){
+    printf("\n--- REGISTER MEMBER ---\n");
     member a;
     printf("Enter Member Details:\n");
     printf("Member ID: ");
@@ -55,9 +56,10 @@ void add_member(){
 }
 
 void remove_member(){
+    printf("\n--- REMOVE MEMBER ---\n");
     member a;
     int search_id;
-    printf("Member ID: ");
+    printf("Enter Member ID: ");
     scanf("%d",&search_id);
 
     FILE*fp=fopen("members.txt","r");
@@ -93,9 +95,10 @@ void remove_member(){
 }
 
 void search_member(){
+    printf("\n--- SEARCH MEMBER ---\n");
     member a;
     int search_id;
-    printf("Member ID: ");
+    printf("Enter Member ID: ");
     scanf("%d",&search_id);
 
     FILE*fp=fopen("members.txt","r");
@@ -117,6 +120,7 @@ void search_member(){
 }
 
 void view_members(){
+    printf("\n--- MEMBER LIST ---\n");
     member a;
     FILE*fp=fopen("members.txt","r");
     if(fp==NULL){
@@ -133,6 +137,7 @@ void view_members(){
 }
 //BOOK FUNCTIONS:
 void add_book(){
+    printf("\n--- ADD NEW BOOK ---\n");
     book b;
     printf("Enter Book Details:\n");
     printf("Book ID: ");
@@ -171,9 +176,10 @@ void add_book(){
 }
 
 void search_book(){
+    printf("\n--- SEARCH BOOK ---\n");
     book b;
     int search_id;
-    printf("Book ID: ");
+    printf("Enter Book ID: ");
     scanf("%d",&search_id);
 
     FILE*fp=fopen("books.txt","r");
@@ -195,6 +201,7 @@ void search_book(){
 }
 
 void view_books(){
+    printf("\n--- BOOK LIST ---\n");
     book b;
     FILE*fp=fopen("books.txt","r");
     if(fp==NULL){
@@ -213,6 +220,7 @@ void view_books(){
 
 // BOOK LOG FUNCTIONS
 void borrow_book(){
+    printf("\n--- BORROW BOOK ---\n");
     booklogs c;
     book b;
     member a;
@@ -254,7 +262,7 @@ void borrow_book(){
         if(b.book_id==c.book_id && b.is_available==1){
             book_found=1;
             printf("\nBook Available!\n");
-            printf("Enter Borrow Date: ");
+            printf("Enter Borrow Date (DD/MM/YYYY): ");
             scanf(" %[^\n]",borrow_date);
             strcpy(c.borrow_date,borrow_date);
             strcpy(c.return_date,"Pending");
@@ -281,6 +289,7 @@ void borrow_book(){
 }
 
 void return_book(){
+    printf("\n--- RETURN BOOK ---\n");
     booklogs c;
     book b;
     int bk_id,mem_id;
@@ -303,7 +312,7 @@ void return_book(){
     while(fscanf(fp,"%d|%d|%[^|]|%[^\n]",&c.book_id,&c.member_id,c.borrow_date,c.return_date)== 4){
         if(c.book_id==bk_id && c.member_id==mem_id && strcmp(c.return_date, "Pending") == 0){
             printf("Borrow history found!\n");
-            printf("Enter Return Date: ");
+            printf("Enter Return Date (DD/MM/YYYY): ");
             scanf(" %[^\n]",return_date);
             strcpy(c.return_date,return_date);
             found=1;
@@ -351,6 +360,6 @@ int main(){
     printf("\n10. Exit\n");
     printf("\nEnter Choice Number: ");
     scanf("%d",&n);
-    
+    printf("\n");
 return 0;
 }
