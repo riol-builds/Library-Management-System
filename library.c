@@ -348,18 +348,35 @@ void return_book(){
 //MAIN PROGRAM:
 int main(){
     //OUTPUT FORMAT & INPUT INTERFACE
-    int n;
-    printf("************LIBRARY MANAGEMENT SYSTEM************\n");
-    printf("Choices:\n");
-    printf("BOOK MANAGEMENT:\n");
-    printf("1. Add Book\n2. Search Book\n3. View Books\n");
-    printf("BOOK LOG MANAGEMENT:\n");
-    printf("4. Borrow Book\n5. Return Book\n");
-    printf("MEMBER MANAGEMENT:\n");
-    printf("6. Add Member\n7. Remove Member\n8. Search Member\n9. View Members\n");
-    printf("\n10. Exit\n");
-    printf("\nEnter Choice Number: ");
-    scanf("%d",&n);
-    printf("\n");
+    while(1){
+        int n;
+        printf("\n************LIBRARY MANAGEMENT SYSTEM************\n");
+        printf("Choices:\n");
+        printf("BOOK MANAGEMENT:\n");
+        printf("1. Add Book\n2. Search Book\n3. View Books\n");
+        printf("BOOK LOG MANAGEMENT:\n");
+        printf("4. Borrow Book\n5. Return Book\n");
+        printf("MEMBER MANAGEMENT:\n");
+        printf("6. Add Member\n7. Remove Member\n8. Search Member\n9. View Members\n");
+        printf("\n10. Exit\n");
+        printf("\nEnter Choice Number: ");
+        scanf("%d",&n);
+        printf("\n");
+
+        //SWITCH-CASE SYSTEM FOR CALLING FUNCTIONS BASED ON CHOICE
+        switch(n){
+            case 1: add_book(); break;
+            case 2: search_book(); break;
+            case 3: view_books(); break;
+            case 4: borrow_book(); break;
+            case 5: return_book(); break;
+            case 6: add_member(); break;
+            case 7: remove_member(); break;
+            case 8: search_member(); break;
+            case 9: view_members(); break;
+            case 10: printf("Exiting Library Management System... Goodbye!\n"); return 0;
+            default: printf("Invalid choice! Please enter a number between 1-10.\n");
+        }
+    }
 return 0;
 }
