@@ -345,6 +345,20 @@ void return_book(){
     printf("Return logged successfully!\n");
 }
 
+void view_booklogs(){
+    printf("\n--- BOOK LOGS ---\n");
+    booklogs c;
+    FILE*fp=fopen("book-logs.txt","r");
+    if(fp==NULL){
+        printf("Error: Could not open book-logs.txt!\n");
+        return;
+    }
+    while(fscanf(fp,"%d|%d|%[^|]|%[^\n]",&c.book_id,&c.member_id,c.borrow_date,c.return_date)==4){
+        printf("Book ID: %d\nMember ID: %d\nBorrow Date: %s\nReturn Date: %s\n",c.book_id,c.member_id,c.borrow_date,c.return_date);
+    }
+    fclose(fp);
+}
+
 //MAIN PROGRAM:
 int main(){
     //OUTPUT FORMAT & INPUT INTERFACE
@@ -355,10 +369,10 @@ int main(){
         printf("BOOK MANAGEMENT:\n");
         printf("1. Add Book\n2. Search Book\n3. View Books\n");
         printf("BOOK LOG MANAGEMENT:\n");
-        printf("4. Borrow Book\n5. Return Book\n");
+        printf("4. Borrow Book\n5. Return Book\n6. View Book Logs\n");
         printf("MEMBER MANAGEMENT:\n");
-        printf("6. Add Member\n7. Remove Member\n8. Search Member\n9. View Members\n");
-        printf("\n10. Exit\n");
+        printf("7. Add Member\n8. Remove Member\n9. Search Member\n10. View Members\n");
+        printf("\n11. Exit\n");
         printf("\nEnter Choice Number: ");
         scanf("%d",&n);
         printf("\n");
@@ -370,12 +384,13 @@ int main(){
             case 3: view_books(); break;
             case 4: borrow_book(); break;
             case 5: return_book(); break;
-            case 6: add_member(); break;
-            case 7: remove_member(); break;
-            case 8: search_member(); break;
-            case 9: view_members(); break;
-            case 10: printf("Exiting Library Management System... Goodbye!\n"); return 0;
-            default: printf("Invalid choice! Please enter a number between 1-10.\n");
+            case 6: view_booklogs(); break;
+            case 7: add_member(); break;
+            case 8: remove_member(); break;
+            case 9: search_member(); break;
+            case 10: view_members(); break;
+            case 11: printf("Exiting Library Management System... Goodbye!\n"); return 0;
+            default: printf("Invalid choice! Please enter a number between 1-11.\n");
         }
     }
 return 0;
