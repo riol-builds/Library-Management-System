@@ -280,6 +280,62 @@ void borrow_book(){
     printf("Borrow Logged Successfully!\n");
 }
 
+void return_book(){
+    booklogs c;
+    book b;
+    int bk_id,mem_id;
+    char return_date[15];
+    printf("Enter Returning Details:\n");
+    printf("Book ID: ");
+    scanf("%d",&bk_id);
+    printf("Member ID: ");
+    scanf("%d",&mem_id);
+    FILE*fp=fopen("book-logs.txt","r");
+    FILE*fp2=fopen("books.txt","r");
+    FILE*fp3=fopen("temp1.txt","w");
+    FILE*fp4=fopen("temp2.txt","w");
+    if(fp==NULL || fp2==NULL || fp3==NULL || fp4==NULL){
+        printf("Error: Could not open required files!\n");
+        _fcloseall();
+        return;
+    }
+    int found=0;
+    while(fscanf(fp,"%d|%d|%[^|]|%[^\n]",&c.book_id,&c.member_id,c.borrow_date,c.return_date)== 4){
+        if(c.book_id==bk_id && c.member_id==mem_id && strcmp(c.return_date, "Pending") == 0){
+            printf("Borrow history found!\n");
+            printf("Enter Return Date: ");
+            scanf(" %[^\n]",return_date);
+            strcpy(c.return_date,return_date);
+            found=1;
+        }
+        fprintf(fp3,"%d|%d|%s|%s\n",c.book_id,c.member_id,c.borrow_date,c.return_date);
+    }
+    if(!found){
+        printf("Borrow history not found!\n");
+        fclose(fp);
+        fclose(fp2);
+        fclose(fp3);
+        fclose(fp4);
+        remove("temp1.txt");
+        remove("temp2.txt");
+        return;
+    }
+    while(fscanf(fp2,"%d|%[^|]|%[^|]|%[^|]|%[^|]|%d|%d",&b.book_id,b.book_title,b.book_author,b.published_date,b.isbn,&b.pages,&b.is_available)==7){
+        if(b.book_id==bk_id)
+            b.is_available=1;
+        fprintf(fp4,"%d|%s|%s|%s|%s|%d|%d\n",b.book_id,b.book_title,b.book_author,b.published_date,b.isbn,b.pages,b.is_available);
+    }
+    fclose(fp);
+    fclose(fp2);
+    fclose(fp3);
+    fclose(fp4);
+    remove("book-logs.txt");
+    remove("books.txt");
+    rename("temp1.txt","book-logs.txt");
+    rename("temp2.txt","books.txt");
+    printf("Return logged successfully!\n");
+}
+
 //MAIN PROGRAM:
 int main(){
     //OUTPUT FORMAT & INPUT INTERFACE
