@@ -217,34 +217,22 @@ void borrow_book(){
     book b;
     member a;
     printf("Enter Borrowing Details:\n");
-    printf("Book ID: ");
-    scanf("%d",&c.book_id);
     printf("Member ID: ");
     scanf("%d",&c.member_id);
+    printf("Book ID: ");
+    scanf("%d",&c.book_id);
     FILE*fp=fopen("book-logs.txt","a");
     FILE*fp2=fopen("books.txt","r");
     FILE*fp3=fopen("members.txt","r");
-    if(fp==NULL || fp2==NULL || fp3==NULL){
+    FILE*fp4=fopen("temp.txt","w");
+    if(fp==NULL || fp2==NULL || fp3==NULL || fp4==NULL){
         printf("Error: Could not open required files!\n");
         _fcloseall();
         return;
     }
-    int book_found=0;
+    char borrow_date[15];
     int member_found=0;
-    while(fscanf(fp2,"%d|%[^|]|%[^|]|%[^|]|%[^|]|%d|%d",&b.book_id,b.book_title,b.book_author,b.published_date,b.isbn,&b.pages,&b.is_available)==7){
-        if(b.book_id==c.book_id && b.is_available==1){
-            book_found=1;
-            printf("\nBook Available!\n");
-            break;
-        }
-    }
-    if(!book_found){
-        printf("Book unavailable!\n");
-        fclose(fp);
-        fclose(fp2);
-        fclose(fp3);
-        return;
-    }
+    int book_found=0;
     while(fscanf(fp3,"%d|%[^|]|%[^|]|%[^\n]",&a.member_id,a.member_name,a.member_email,a.join_date)==4){
         if(a.member_id==c.member_id){
             member_found=1;
@@ -258,30 +246,38 @@ void borrow_book(){
         fclose(fp);
         fclose(fp2);
         fclose(fp3);
+        fclose(fp4);
+        remove("temp.txt");
         return;
     }
-    printf("Enter Borrow Date: ");
-    scanf(" %[^\n]",c.borrow_date);
-
-    strcpy(c.return_date,"Pending");
-
-    fprintf(fp,"%d|%d|%s|%s\n",c.book_id,c.member_id,c.borrow_date,c.return_date);
-    
-    rewind(fp2);
-    
-    FILE*fp4=fopen("temp.txt","w");
     while(fscanf(fp2,"%d|%[^|]|%[^|]|%[^|]|%[^|]|%d|%d",&b.book_id,b.book_title,b.book_author,b.published_date,b.isbn,&b.pages,&b.is_available)==7){
-        if(b.book_id==c.book_id)
+        if(b.book_id==c.book_id && b.is_available==1){
+            book_found=1;
+            printf("\nBook Available!\n");
+            printf("Enter Borrow Date: ");
+            scanf(" %[^\n]",borrow_date);
+            strcpy(c.borrow_date,borrow_date);
+            strcpy(c.return_date,"Pending");
             b.is_available=0;
+        }
         fprintf(fp4,"%d|%s|%s|%s|%s|%d|%d\n",b.book_id,b.book_title,b.book_author,b.published_date,b.isbn,b.pages,b.is_available);
     }
+    if(!book_found){
+        printf("Book unavailable!\n");
+        fclose(fp);
+        fclose(fp2);
+        fclose(fp4);
+        remove("temp.txt");
+        return;
+    }
+    fprintf(fp,"%d|%d|%s|%s\n",c.book_id,c.member_id,c.borrow_date,c.return_date);
+
+    fclose(fp);
     fclose(fp2);
     fclose(fp4);
     remove("books.txt");
     rename("temp.txt","books.txt");
-    fclose(fp);
-    printf("Borrow Logged Succesfully!\n");
-
+    printf("Borrow Logged Successfully!\n");
 }
 
 //MAIN PROGRAM:
