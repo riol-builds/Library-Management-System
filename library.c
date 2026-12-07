@@ -28,9 +28,27 @@ typedef struct booklogs{
 void add_member(){
     printf("\n--- REGISTER MEMBER ---\n");
     member a;
+    member a2;
+    FILE*fp=fopen("members.txt","a+");
+    if(fp==NULL){
+        printf("Error: Could not open members.txt!\n");
+        return;
+    }
     printf("Enter Member Details:\n");
     printf("Member ID: ");
     scanf("%d",&a.member_id);
+
+    rewind(fp);
+    while(fscanf(fp,"%d|%[^|]|%[^|]|%[^\n]",&a2.member_id,a2.member_name,a2.member_email,a2.join_date)==4){
+        if(a.member_id==a2.member_id){
+            printf("Duplicate Member ID detected!\n");
+            printf("Please re-enter a new Member ID.\n");
+            printf("Member ID: ");
+            scanf("%d",&a.member_id);
+            rewind(fp);
+        }
+
+    }
 
     char str [40];
     printf("Member Name: ");
@@ -45,11 +63,7 @@ void add_member(){
     scanf(" %[^\n]",str);
     strcpy(a.join_date,str);
 
-    FILE*fp=fopen("members.txt","a");
-    if(fp==NULL){
-        printf("Error: Could not open members.txt!\n");
-        return;
-    }
+    fseek(fp, 0, SEEK_END);
     fprintf(fp,"%d|%s|%s|%s\n",a.member_id,a.member_name,a.member_email,a.join_date);
     fclose(fp);
     printf("Member Registered Successfully!\n");
@@ -139,10 +153,27 @@ void view_members(){
 void add_book(){
     printf("\n--- ADD NEW BOOK ---\n");
     book b;
+    book b2;
+    FILE*fp=fopen("books.txt","a+");
+    if(fp==NULL){
+        printf("Error: Could not open books.txt!\n");
+        return;
+    }
     printf("Enter Book Details:\n");
     printf("Book ID: ");
     scanf("%d",&b.book_id);
 
+    rewind(fp);
+    while(fscanf(fp,"%d|%[^|]|%[^|]|%[^|]|%[^|]|%d|%d",&b2.book_id,b2.book_title,b2.book_author,b2.published_date,b2.isbn,&b2.pages,&b2.is_available)==7){
+        if(b.book_id==b2.book_id){
+            printf("Duplicate Book ID detected!\n");
+            printf("Please re-enter a new Book ID\n");
+            printf("Book ID: ");
+            scanf("%d",&b.book_id);
+            rewind(fp);
+        }
+    }
+    
     char str[40];
     printf("Book Title: ");
     scanf(" %[^\n]",str);
@@ -165,11 +196,7 @@ void add_book(){
 
     b.is_available=1;
 
-    FILE*fp=fopen("books.txt","a");
-    if(fp==NULL){
-        printf("Error: Could not open books.txt!\n");
-        return;
-    }
+    fseek(fp, 0, SEEK_END);
     fprintf(fp,"%d|%s|%s|%s|%s|%d|%d\n",b.book_id,b.book_title,b.book_author,b.published_date,b.isbn,b.pages,b.is_available);
     fclose(fp);
     printf("Book Added Successfully!\n");
@@ -354,7 +381,7 @@ void view_booklogs(){
         return;
     }
     while(fscanf(fp,"%d|%d|%[^|]|%[^\n]",&c.book_id,&c.member_id,c.borrow_date,c.return_date)==4){
-        printf("Book ID: %d\nMember ID: %d\nBorrow Date: %s\nReturn Date: %s\n",c.book_id,c.member_id,c.borrow_date,c.return_date);
+        printf("Book ID: %d\nMember ID: %d\nBorrow Date: %s\nReturn Date: %s\n\n",c.book_id,c.member_id,c.borrow_date,c.return_date);
     }
     fclose(fp);
 }
